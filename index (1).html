@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Ujian Akhir Semester Ganjil</title>
+<style>
+:root{color-scheme:light dark;--bg:#f1eeff;--card:#fff;--tx:#1e1b3a;--mut:#6b6890;--pri:#6c47ff;--pri2:#00b8d9;--ok:#16a34a;--dbt:#f59e0b;--no:#d5d9e4;--bad:#dc2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14122b;--card:#201d42;--tx:#efedff;--mut:#a9a5d6;--no:#3a3768}}
+:root[data-theme="dark"]{--bg:#14122b;--card:#201d42;--tx:#efedff;--mut:#a9a5d6;--no:#3a3768}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.hd{background:linear-gradient(120deg,var(--pri),var(--pri2));color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hd b{font-size:17px}.tm{background:rgba(0,0,0,.25);padding:6px 14px;border-radius:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.w{max-width:960px;margin:0 auto;padding:16px}.c{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(80,60,200,.12);margin-bottom:14px}
+h2{margin:0 0 12px}label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input{width:100%;padding:11px;border:2px solid var(--no);border-radius:10px;font-size:15px;background:transparent;color:var(--tx)}input:focus{outline:none;border-color:var(--pri)}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 18px;font-weight:600;color:#fff;background:var(--pri)}
+.bd{background:var(--dbt)}.bg{background:var(--no);color:var(--tx)}.bs{background:var(--ok)}.bx{background:var(--bad)}
+.g{display:grid;grid-template-columns:1fr 280px;gap:14px}@media(max-width:760px){.g{grid-template-columns:1fr}}
+.o{display:block;width:100%;text-align:left;background:transparent;color:var(--tx);border:2px solid var(--no);margin:8px 0;padding:12px}.o.s{border-color:var(--pri);background:rgba(108,71,255,.14)}
+.nv{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.nv button{padding:9px 0;background:var(--no);color:var(--tx)}
+.nv .a{background:var(--ok);color:#fff}.nv .d{background:var(--dbt);color:#fff}.nv .cur{outline:3px solid var(--pri);outline-offset:1px}
+.lg{font-size:12px;color:var(--mut);margin-top:10px;display:flex;gap:10px;flex-wrap:wrap}.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px}
+.row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.row button{flex:1}
+.m{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+.sc{font-size:56px;font-weight:800;background:linear-gradient(120deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rv{border-left:5px solid var(--no);padding:8px 12px;margin:10px 0}.rv.y{border-color:var(--ok)}.rv.n{border-color:var(--bad)}.pb{background:rgba(108,71,255,.1);padding:8px;border-radius:8px;font-size:14px;margin-top:6px}
+.hide{display:none}
+</style></head><body>
+<div id="s1" class="w"><div class="c" style="max-width:480px;margin:30px auto"><h2>📝 Ujian Akhir Semester Ganjil</h2><div style="color:var(--mut);font-size:14px">Pendidikan Anti Korupsi · Kelas X · 50 soal · 90 menit</div>
+<label>Nama Siswa</label><input id="nm"><label>Kelas</label><input id="kl" placeholder="mis. X-1"><label>Nomor Peserta Didik</label><input id="np"><label>Asal Sekolah</label><input id="sk"><label>Token Ujian</label><input id="tk" placeholder="Masukkan token dari pengawas" autocomplete="off">
+<p style="font-size:13px;color:var(--mut)">⚠️ Dilarang berpindah tab/jendela. Pelanggaran pertama diberi peringatan, pelanggaran kedua ujian otomatis diakhiri.</p><div id="er" style="color:var(--bad);font-size:14px"></div><button style="width:100%;margin-top:6px" onclick="mulai()">Mulai Ujian</button></div></div>
+<div id="s2" class="hide"><div class="hd"><b id="hn"></b><span class="tm">⏱ <span id="tm"></span></span></div><div class="w"><div class="g"><div class="c"><div id="qn" style="color:var(--mut);font-size:14px"></div><h3 id="qt" style="margin:8px 0 12px;line-height:1.4"></h3><div id="op"></div>
+<div class="row"><button class="bg" id="pv" onclick="go(S.i-1)">← Sebelumnya</button><button class="bd" onclick="rg()">Ragu-ragu</button><button id="nx" onclick="go(S.i+1)">Selanjutnya →</button></div></div>
+<div class="c"><b>Navigasi Soal</b><div class="nv" id="nv" style="margin-top:10px"></div><div class="lg"><span><i style="background:var(--ok)"></i>Dijawab</span><span><i style="background:var(--dbt)"></i>Ragu</span><span><i style="background:var(--no)"></i>Belum</span></div><button class="bs" style="width:100%;margin-top:14px" onclick="akhir()">Selesai Ujian</button></div></div></div></div>
+<div id="s3" class="hide w"></div><div id="md"></div>
+<script>
+const TOKEN="UAS2026",DUR=90*60;
+const RAW=`Jujur adalah sikap...|Menyembunyikan kesalahan agar tidak dimarahi|Mengatakan hal yang menyenangkan orang lain saja|Berkata dan bertindak sesuai dengan kenyataan|Mengikuti pendapat mayoritas|Selalu merasa paling benar|c|Jujur berarti ucapan dan tindakan sesuai kenyataan.
+Perilaku jujur dalam menghadapi ujian di sekolah adalah...|Bertanya jawaban kepada teman|Mengerjakan soal dengan kemampuan sendiri tanpa menyontek|Membuka catatan secara diam-diam|Memberikan contekan kepada teman dekat|Mencari bocoran soal|b|Jujur saat ujian berarti mengandalkan kemampuan sendiri.
+Rina menemukan dompet berisi uang di dalam kelas. Tindakan yang tepat adalah...|Mengambil uangnya dan membuang dompetnya|Membiarkannya di tempat semula|Memberitahukan teman dekat saja|Menyimpannya sampai ada yang mencari|Menyerahkannya kepada guru atau pemilik dompet|e|Barang temuan harus dikembalikan kepada pemiliknya atau diserahkan ke guru.
+Hubungan antara ketidakjujuran dan korupsi adalah...|Ketidakjujuran merupakan awal dari perilaku korupsi|Keduanya tidak memiliki hubungan|Korupsi tidak pernah diawali ketidakjujuran|Ketidakjujuran hanya terjadi di sekolah|Korupsi hanya dilakukan orang yang jujur|a|Kebiasaan tidak jujur yang kecil dapat berkembang menjadi korupsi.
+Menyontek termasuk perilaku “korupsi kecil” karena...|Dilakukan secara berkelompok|Dilakukan di lingkungan sekolah|Dilakukan secara spontan|Mengambil nilai atau hasil yang bukan haknya|Dilakukan saat ulangan harian|d|Menyontek mengambil nilai yang bukan hak sendiri, seperti korupsi.
+Kantin kejujuran di sekolah dapat berjalan baik jika didasari...|Pengawasan CCTV setiap saat|Sanksi yang berat|Kesadaran diri membayar sesuai harga barang|Banyaknya penjaga kantin|Harga barang yang murah|c|Kantin kejujuran bergantung pada kesadaran diri, bukan pengawasan.
+Seorang pembeli menerima uang kembalian yang berlebih dari penjual. Sikap yang jujur adalah...|Diam saja karena itu kesalahan penjual|Mengembalikan kelebihan uang kepada penjual|Menggunakan uang itu untuk jajan|Membagikannya kepada teman|Menganggapnya sebagai rezeki|b|Uang kelebihan bukan hak pembeli dan harus dikembalikan.
+Manfaat yang diperoleh dari sikap jujur adalah...|Selalu mendapat hadiah|Dihindari teman|Menjadi orang yang paling pintar|Terbebas dari semua masalah|Dipercaya oleh orang lain|e|Orang jujur mendapat kepercayaan dari orang lain.
+Lawan kata dari jujur adalah...|Dusta|Amanah|Tulus|Ikhlas|Adil|a|Dusta berarti tidak jujur atau berbohong.
+Teman meminta jawaban ketika ulangan berlangsung. Sikap yang tepat adalah...|Memberikan jawaban agar tidak dimusuhi|Memberikan jawaban yang salah|Pura-pura tidak mendengar sambil memberi kode|Menolak dengan sopan dan menjelaskan bahwa itu tidak jujur|Melaporkan ke guru dengan marah-marah|d|Menolak dengan sopan menjaga kejujuran sekaligus pertemanan.
+Sebagai bendahara OSIS, laporan keuangan kegiatan harus dibuat...|Sesuai keinginan ketua OSIS|Dengan angka yang dibulatkan seenaknya|Sesuai bukti pemasukan dan pengeluaran yang sebenarnya|Tanpa melampirkan nota|Hanya diberikan kepada teman dekat|c|Laporan harus apa adanya dan sesuai bukti.
+Dina memakai uang iuran kelas untuk jajan, lalu mengatakan uangnya hilang. Perilaku Dina menunjukkan...|Kecerobohan biasa|Ketidakjujuran dan penyalahgunaan amanah|Sikap hemat|Kepedulian pada diri sendiri|Sikap mandiri|b|Memakai uang titipan lalu berbohong adalah tidak jujur dan menyalahgunakan amanah.
+Menyalin karya orang lain tanpa menyebutkan sumbernya disebut...|Referensi|Kutipan|Parafrase|Resensi|Plagiarisme|e|Plagiarisme adalah mengakui karya orang lain sebagai karya sendiri.
+Jujur terhadap diri sendiri berarti...|Mengakui kelebihan dan kekurangan yang dimiliki|Menyembunyikan kekurangan|Merasa lebih baik dari orang lain|Menyalahkan orang lain atas kegagalan|Tidak mau menerima kritik|a|Jujur pada diri sendiri berarti menerima kelebihan dan kekurangan.
+Menaikkan harga barang dalam laporan pembelian untuk mengambil selisihnya disebut...|Berhemat|Berdagang|Menabung|Mark-up atau penggelembungan dana (korupsi)|Berbagi|d|Mark-up harga untuk mengambil selisih adalah bentuk korupsi.
+Dampak positif budaya jujur di sekolah adalah...|Siswa takut kepada guru|Persaingan tidak sehat|Lingkungan sekolah bersih dari kecurangan|Nilai siswa selalu tinggi|Tidak ada lagi ujian|c|Budaya jujur menciptakan lingkungan yang bebas kecurangan.
+Tanpa sengaja Budi memecahkan vas bunga di ruang guru. Sikap jujur yang dilakukan adalah...|Pergi meninggalkan vas yang pecah|Mengakui perbuatannya dan meminta maaf|Menyalahkan temannya|Menyembunyikan pecahan vas|Menunggu sampai ada yang bertanya|b|Mengakui kesalahan dan meminta maaf adalah wujud kejujuran.
+Disiplin adalah...|Sikap bebas melakukan apa saja|Sikap menunda pekerjaan|Perilaku mengikuti kehendak sendiri|Perilaku yang hanya dilakukan jika diawasi|Tindakan tertib dan patuh pada aturan yang berlaku|e|Disiplin berarti tertib dan patuh pada aturan.
+Contoh perilaku disiplin di sekolah adalah...|Datang ke sekolah tepat waktu|Pulang sebelum jam pelajaran selesai|Bermain ponsel saat guru menjelaskan|Mengobrol saat upacara|Membolos pelajaran tertentu|a|Datang tepat waktu adalah contoh disiplin; pilihan lain pelanggaran.
+Datang terlambat dan pulang lebih awal dari jam kerja tanpa alasan yang sah disebut...|Efisiensi waktu|Kebebasan|Fleksibilitas|Korupsi waktu|Kerja keras|d|Menyalahgunakan jam kerja disebut korupsi waktu.
+Hubungan disiplin dengan pencegahan korupsi adalah...|Disiplin membuat orang bekerja lebih lambat|Disiplin tidak berkaitan dengan korupsi|Orang disiplin patuh aturan sehingga tidak menyalahgunakan wewenang|Orang disiplin pasti kaya|Disiplin hanya penting bagi pegawai|c|Kepatuhan pada aturan mencegah penyalahgunaan wewenang.
+Andi sering terlambat tanpa alasan yang jelas. Perilaku Andi menunjukkan...|Sikap mandiri|Pelanggaran disiplin dan merugikan waktu belajar|Kreativitas|Kepedulian|Kerja keras|b|Terlambat tanpa alasan melanggar disiplin dan merugikan diri sendiri.
+Membuang sampah pada tempatnya merupakan contoh disiplin dalam hal...|Berpakaian|Beribadah|Belajar|Bergaul|Menjaga kebersihan lingkungan|e|Tindakan ini berkaitan dengan kebersihan lingkungan.
+Siswa yang melanggar tata tertib sekolah sebaiknya...|Menerima sanksi sesuai aturan yang berlaku|Menghindari guru|Menyalahkan teman|Menyuap petugas agar bebas sanksi|Pindah sekolah|a|Bertanggung jawab berarti menerima sanksi sesuai aturan.
+Ketua kelas membiarkan sahabatnya melanggar aturan karena rasa pertemanan. Hal ini menunjukkan...|Sikap setia kawan yang baik|Sikap toleransi|Sikap peduli|Ketidakadilan dan penyalahgunaan wewenang|Sikap sederhana|d|Pilih kasih terhadap pelanggar adalah ketidakadilan dan penyalahgunaan wewenang.
+Manfaat disiplin belajar bagi siswa adalah...|Memiliki banyak waktu bermain|Terhindar dari tugas|Prestasi belajar meningkat|Dipuji semua orang|Tidak perlu mengulang pelajaran|c|Belajar teratur meningkatkan prestasi.
+Mengantre saat membeli makanan di kantin menunjukkan sikap...|Egois|Disiplin dan menghargai hak orang lain|Malas|Takut|Ragu-ragu|b|Antre berarti tertib dan menghargai hak orang lain.
+Membuat jadwal belajar harian dan mematuhinya merupakan contoh disiplin dalam hal...|Berpakaian|Berbicara|Bergaul|Berolahraga|Mengelola waktu|e|Jadwal belajar berkaitan dengan pengelolaan waktu.
+Mengumpulkan tugas tepat waktu menunjukkan sikap...|Disiplin dan bertanggung jawab|Boros waktu|Tidak percaya diri|Mencari perhatian|Terpaksa|a|Tepat waktu menunjukkan disiplin dan tanggung jawab.
+Disiplin yang paling baik adalah disiplin yang...|Dilakukan karena takut dihukum|Dilakukan karena ada pengawasan|Dilakukan karena ingin dipuji|Tumbuh dari kesadaran diri sendiri|Dilakukan karena diperintah|d|Disiplin terbaik datang dari kesadaran diri, bukan paksaan.
+Siswa yang menyuap petugas agar terhindar dari sanksi keterlambatan menunjukkan...|Kecerdikan|Kemandirian|Ketidakdisiplinan dan perilaku korupsi|Keberanian|Kesederhanaan|c|Menyuap adalah korupsi dan menunjukkan ketidakdisiplinan.
+Menggunakan seragam sesuai ketentuan sekolah merupakan wujud...|Kewajiban yang memberatkan|Kepatuhan terhadap aturan|Pemborosan|Keterpaksaan|Kepura-puraan|b|Berseragam sesuai ketentuan adalah wujud patuh pada aturan.
+Kebiasaan disiplin sebaiknya dilatih melalui...|Hukuman yang keras|Ancaman|Pengawasan terus-menerus|Teguran di depan umum|Pembiasaan dari hal-hal sederhana sejak dini|e|Disiplin terbentuk lewat pembiasaan hal sederhana sejak dini.
+Seseorang yang sering terlambat dalam rapat kelompok akan...|Merugikan orang lain dan menghambat kerja kelompok|Dianggap hebat|Menguntungkan kelompok|Mempercepat pekerjaan|Tidak berpengaruh apa pun|a|Keterlambatan menghambat kerja dan merugikan anggota lain.
+Tanggung jawab adalah...|Menyalahkan orang lain atas kegagalan|Kesediaan melaksanakan kewajiban dan menanggung akibat dari perbuatan|Menghindar dari masalah|Melempar tugas kepada orang lain|Mengerjakan sesuatu jika diberi upah|b|Tanggung jawab: melaksanakan kewajiban dan menanggung akibatnya.
+Siswa yang bertanggung jawab terhadap jadwal piket kelas akan...|Menunggu disuruh guru|Meminta teman menggantikan terus-menerus|Datang terlambat agar tidak piket|Melaksanakan piket sesuai jadwal|Mencari alasan agar tidak piket|d|Menjalankan piket sesuai jadwal adalah tanggung jawab.
+Sebagai bendahara kelas, sikap yang mencerminkan tanggung jawab adalah...|Memakai uang kas untuk keperluan pribadi sementara|Tidak mencatat pengeluaran|Mencatat dan menyampaikan penggunaan kas secara terbuka|Menyimpan uang kas tanpa pembukuan|Meminjamkan uang kas kepada teman tanpa izin|c|Pencatatan dan keterbukaan adalah wujud tanggung jawab bendahara.
+Dalam kerja kelompok, tanggung jawab anggota ditunjukkan dengan...|Menyerahkan semua tugas kepada ketua|Hadir hanya saat presentasi|Meminta nilai yang sama tanpa berkontribusi|Menyalahkan anggota lain jika hasilnya buruk|Mengerjakan bagian tugasnya dengan sungguh-sungguh|e|Anggota bertanggung jawab atas bagian tugasnya.
+Amanah berarti...|Dapat dipercaya dalam menjalankan tugas atau titipan|Suka berbohong|Mudah berjanji|Mengutamakan kepentingan pribadi|Mengabaikan tugas|a|Amanah berarti dapat dipercaya.
+Menyalahgunakan jabatan atau wewenang untuk keuntungan pribadi disebut...|Prestasi|Korupsi|Inovasi|Kerja sama|Pengabdian|b|Itulah pengertian korupsi.
+Ketua OSIS memakai dana kegiatan untuk kepentingan pribadi. Tindakan tersebut menunjukkan...|Kreativitas pemimpin|Kemandirian|Kepedulian|Korupsi dan tidak bertanggung jawab|Kerja keras|d|Memakai dana kegiatan untuk pribadi adalah korupsi.
+Jika merusak fasilitas sekolah, tindakan yang bertanggung jawab adalah...|Pura-pura tidak tahu|Menyalahkan siswa lain|Melapor dan bersedia memperbaiki atau mengganti|Meninggalkannya begitu saja|Menunggu orang lain melapor|c|Melapor dan mengganti adalah sikap bertanggung jawab.
+Pertanggungjawaban keuangan yang baik harus bersifat...|Rahasia|Tertutup|Sepihak|Seadanya|Transparan dan dapat dipertanggungjawabkan|e|Laporan keuangan harus transparan dan akuntabel.
+Salah satu bentuk tanggung jawab siswa sebagai pelajar adalah...|Belajar dengan sungguh-sungguh|Mengikuti tren agar diterima teman|Menunda belajar sampai ujian|Mengutamakan bermain|Membiarkan orang tua mengerjakan tugas|a|Tugas utama pelajar adalah belajar sungguh-sungguh.
+Orang yang sering tidak menepati janji dapat dikatakan...|Disiplin|Jujur|Dermawan|Tidak bertanggung jawab|Sederhana|d|Mengingkari janji menunjukkan tidak bertanggung jawab.
+Ketika melakukan kesalahan, sikap yang mencerminkan tanggung jawab adalah...|Menyangkal kesalahan|Berani mengakui dan menanggung konsekuensinya|Melimpahkan kesalahan kepada orang lain|Menghindari orang yang mengetahui|Menunggu masalah hilang sendiri|b|Berani mengakui dan menanggung akibat adalah tanggung jawab.
+Akuntabel berarti...|Bebas dari aturan|Bekerja tanpa pengawasan|Dapat dipertanggungjawabkan kepada pihak yang berkepentingan|Menyembunyikan hasil kerja|Bekerja demi pujian|c|Akuntabel berarti dapat dipertanggungjawabkan.
+Wujud tanggung jawab terhadap fasilitas umum adalah...|Mencoret dinding agar terlihat seni|Memakainya sesuka hati|Membiarkan yang rusak|Menggunakannya tanpa aturan|Menjaga dan merawatnya agar tetap dapat dipakai bersama|e|Fasilitas umum dipakai bersama sehingga harus dijaga.
+Berikut ini yang BUKAN termasuk sembilan nilai anti korupsi adalah...|Serakah|Sederhana|Jujur|Disiplin|Tanggung jawab|a|Sembilan nilai: jujur, disiplin, tanggung jawab, sederhana, mandiri, adil, berani, peduli, kerja keras. Serakah bukan nilai antikorupsi.
+Langkah paling tepat untuk mencegah korupsi sejak di lingkungan sekolah adalah...|Memperbanyak hukuman|Mengawasi siswa tanpa henti|Melarang siswa mengelola uang|Membiasakan jujur, disiplin, dan bertanggung jawab dalam kegiatan sehari-hari|Menunggu siswa dewasa|d|Pencegahan terbaik adalah pembiasaan nilai antikorupsi sehari-hari.`;
+const Q=RAW.split("\n").map(l=>{const p=l.split("|");return{t:p[0],o:p.slice(1,6),k:"abcde".indexOf(p[6]),e:p[7]}});
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S={},last=0,tmr;
+function mulai(){const f=["nm","kl","np","sk"].map(i=>$(i).value.trim());
+if(f.some(v=>!v)){$("er").textContent="Lengkapi semua data.";return}
+if($("tk").value.trim().toUpperCase()!==TOKEN){$("er").textContent="Token salah.";return}
+const ord=Q.map((_,i)=>i).sort(()=>Math.random()-.5);
+S={f,ord,i:0,a:{},d:{},left:DUR,warn:0,live:true,fs:false};
+try{document.documentElement.requestFullscreen().then(()=>S.fs=true).catch(()=>{})}catch(e){}
+$("s1").classList.add("hide");$("s2").classList.remove("hide");$("hn").textContent=f[0]+" · "+f[1];
+tmr=setInterval(()=>{S.left--;tik();if(S.left<=0)selesai("Waktu habis.")},1000);tik();go(0)}
+function tik(){const m=Math.floor(S.left/60),s=S.left%60;$("tm").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function go(i){if(i<0||i>=Q.length)return;S.i=i;draw()}
+function draw(){const q=Q[S.ord[S.i]];$("qn").textContent="Soal "+(S.i+1)+" dari "+Q.length+(S.d[S.i]?" · ⚠ ragu-ragu":"");$("qt").textContent=q.t;
+$("op").innerHTML=q.o.map((o,j)=>`<button class="o${S.a[S.i]===j?" s":""}" onclick="pilih(${j})"><b>${"ABCDE"[j]}.</b> ${esc(o)}</button>`).join("");
+$("pv").disabled=S.i==0;$("nx").disabled=S.i==Q.length-1;
+$("nv").innerHTML=Q.map((_,i)=>`<button class="${S.d[i]?"d":S.a[i]!==undefined?"a":""}${i==S.i?" cur":""}" onclick="go(${i})">${i+1}</button>`).join("")}
+function pilih(j){S.a[S.i]=j;draw()}
+function rg(){S.d[S.i]=!S.d[S.i];draw()}
+function akhir(){const n=Q.length-Object.keys(S.a).length,r=Object.values(S.d).filter(Boolean).length;
+modal(`<h2>Akhiri ujian?</h2><p>Belum dijawab: <b>${n}</b> · Ragu-ragu: <b>${r}</b></p><div class="row"><button class="bg" onclick="tutup()">Kembali</button><button class="bs" onclick="selesai('')">Ya, Selesai</button></div>`)}
+function modal(h){$("md").innerHTML=`<div class="m"><div class="c" style="max-width:400px">${h}</div></div>`}
+function tutup(){$("md").innerHTML=""}
+function viol(w){if(!S.live||Date.now()-last<1500)return;last=Date.now();S.warn++;
+if(S.warn==1)modal(`<h2 style="color:var(--bad)">⚠️ Peringatan Kecurangan</h2><p>Terdeteksi: ${w}. Ini peringatan <b>satu-satunya</b>. Pelanggaran berikutnya akan mengakhiri ujian otomatis.</p><button style="width:100%" onclick="tutup();try{document.documentElement.requestFullscreen()}catch(e){}">Saya Mengerti</button>`);
+else selesai("Ujian dihentikan otomatis karena pelanggaran berulang ("+w+").")}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)viol("berpindah tab/jendela")});
+window.addEventListener("blur",()=>viol("meninggalkan jendela ujian"));
+document.addEventListener("fullscreenchange",()=>{if(S.live&&S.fs&&!document.fullscreenElement)viol("keluar dari layar penuh")});
+["contextmenu","copy","paste","cut"].forEach(e=>document.addEventListener(e,x=>{if(S.live)x.preventDefault()}));
+document.addEventListener("keydown",e=>{if(S.live&&(e.ctrlKey||e.metaKey||e.key=="F12"||e.key=="PrintScreen"))e.preventDefault()});
+function selesai(msg){S.live=false;clearInterval(tmr);tutup();try{document.exitFullscreen()}catch(e){}
+let b=0;Q.forEach((_,i)=>{if(S.a[i]===Q[S.ord[i]].k)b++});const nilai=Math.round(b/Q.length*1000)/10;
+$("s2").classList.add("hide");$("s3").classList.remove("hide");
+$("s3").innerHTML=`<div class="c" style="text-align:center"><h2>Hasil Ujian Akhir Semester Ganjil</h2>${msg?`<p style="color:var(--bad)">${esc(msg)}</p>`:""}<div class="sc">${nilai}</div><div>Benar ${b} dari ${Q.length} soal</div><p><b>${esc(S.f[0])}</b><br>Kelas ${esc(S.f[1])} · No. Peserta ${esc(S.f[2])}<br>${esc(S.f[3])}</p></div><div class="c"><h2>Jawaban &amp; Pembahasan</h2>`+
+Q.map((_,i)=>{const q=Q[S.ord[i]],a=S.a[i],ok=a===q.k;return `<div class="rv ${ok?"y":"n"}"><b>${i+1}. ${esc(q.t)}</b><br>Jawaban kamu: ${a===undefined?"tidak dijawab":"ABCDE"[a]+". "+esc(q.o[a])} ${ok?"✅":"❌"}<br>Jawaban benar: <b>${"ABCDE"[q.k]}. ${esc(q.o[q.k])}</b><div class="pb">💡 ${esc(q.e)}</div></div>`}).join("")+`</div>`;scrollTo(0,0)}
+</script></body></html>
